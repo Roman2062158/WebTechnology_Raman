@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderlust | Adventure Awaits</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+      section {
+        scroll-margin-top: 70px;
+      }
+      /* Rating Stars */
+      .rating {
+        color: #ffb400;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      /* Top Bar Styling */
+      .top-bar {
+        background: #222;
+        color: white;
+        padding: 10px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      .top-bar a {
+        color: white;
+        text-decoration: none;
+        margin: 0 5px;
+      }
+      /* Sticky Navigation */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      /* Contact Form Styling */
+      .contact-input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="contact-info">
+        <span>📞 +977 9762278292</span> |
+        <span>✉️ romanbudhathoki777@gmail.com</span>
+      </div>
+      <div class="social-icons">
+        <a href="#">FB</a> <a href="#">IG</a> <a href="#">TW</a>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="logo">Wander<span>Lust</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#booking-section">Packages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="hero-content">
+        <h1>Explore The Unexplored</h1>
+        <p>
+          Discover the world's most beautiful places with our curated travel
+          packages.
+        </p>
+        <a href="#" class="btn" id="heroBtn">Book Your Trip</a>
+      </div>
+    </header>
+
+    <section class="destinations" id="destinations">
+      <h2>Popular Destinations</h2>
+      <div class="search-container">
+        <input
+          type="text"
+          id="destinationSearch"
+          placeholder="Search for a city (e.g., Paris)..."
+          onkeyup="filterDestinations()"
+        />
+      </div>
+
+      <div class="category-filters">
+        <button class="filter-btn active" onclick="filterCategory('all')">
+          All
+        </button>
+        <button class="filter-btn" onclick="filterCategory('city')">
+          City
+        </button>
+        <button class="filter-btn" onclick="filterCategory('beach')">
+          Beach
+        </button>
+        <button class="filter-btn" onclick="filterCategory('nature')">
+          Nature
+        </button>
+      </div>
+
+      <div class="grid" id="destinationGrid">
+        <div class="card" data-category="city">
+          <img
+            src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80"
+            alt="Paris"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Paris, France</h3>
+            <p>The city of lights and romance.</p>
+            <span class="price">From $1,200</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="city">
+          <img
+            src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=500&q=80"
+            alt="Tokyo"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Tokyo, Japan</h3>
+            <p>A neon-lit blend of tradition and future.</p>
+            <span class="price">From $1,450</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="city">
+          <img
+            src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=500&q=80"
+            alt="New York"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★☆</div>
+            <h3>New York, USA</h3>
+            <p>The city that never sleeps.</p>
+            <span class="price">From $1,100</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="city">
+          <img
+            src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=500&q=80"
+            alt="London"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★☆</div>
+            <h3>London, UK</h3>
+            <p>Iconic history meeting modern culture.</p>
+            <span class="price">From $1,150</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="city">
+          <img
+            src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=500&q=80"
+            alt="Rome"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Rome, Italy</h3>
+            <p>The eternal city and world-class food.</p>
+            <span class="price">From $1,100</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="nature">
+          <img
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=500&q=80"
+            alt="Bali"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Ubud, Bali</h3>
+            <p>Tropical paradise and spiritual retreats.</p>
+            <span class="price">From $850</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="nature">
+          <img
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80"
+            alt="Swiss Alps"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Zermatt, Switzerland</h3>
+            <p>Experience the majesty of the Matterhorn.</p>
+            <span class="price">From $1,600</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="nature">
+          <img
+            src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=500&q=80"
+            alt="Egypt"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★☆</div>
+            <h3>Cairo, Egypt</h3>
+            <p>Discover the ancient Pyramids of Giza.</p>
+            <span class="price">From $950</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="beach">
+          <img
+            src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=500&q=80"
+            alt="Santorini"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Santorini, Greece</h3>
+            <p>Breathtaking views of the Aegean Sea.</p>
+            <span class="price">From $1,300</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="beach">
+          <img
+            src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=500&q=80"
+            alt="Maldives"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★★</div>
+            <h3>Male, Maldives</h3>
+            <p>Crystal clear waters and luxury villas.</p>
+            <span class="price">From $2,100</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="beach">
+          <img
+            src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=500&q=80"
+            alt="Rio"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★☆</div>
+            <h3>Rio de Janeiro, Brazil</h3>
+            <p>Vibrant festivals and golden beaches.</p>
+            <span class="price">From $1,350</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="beach">
+          <img
+            src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=500&q=80"
+            alt="Sydney"
+          />
+          <div class="card-content">
+            <div class="rating">★★★★☆</div>
+            <h3>Sydney, Australia</h3>
+            <p>See the Opera House and harbor bridge.</p>
+            <span class="price">From $1,800</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="booking-section"
+      style="padding: 60px 10%; text-align: center; background: #f9f9f9"
+    >
+      <h2>Special Packages</h2>
+      <p>Bundle your flights and hotels to save up to 30%!</p>
+      <button
+        class="btn"
+        onclick="
+          document.getElementById('bookingModal').style.display = 'block'
+        "
+      >
+        View All Packages
+      </button>
+    </section>
+
+    <section id="contact" style="padding: 80px 10%; background: #fff">
+      <div style="display: flex; flex-wrap: wrap; gap: 50px">
+        <div style="flex: 1; min-width: 300px">
+          <h2 style="text-align: left; margin-bottom: 20px">Contact Us</h2>
+          <p style="color: #666; margin-bottom: 30px">
+            Ready for your next adventure? Reach out to Roman Budhathoki and the
+            team today.
+          </p>
+          <div style="margin-bottom: 15px">
+            <strong>📍 Address:</strong><br />
+            Kathmandu, Nepal
+          </div>
+          <div style="margin-bottom: 15px">
+            <strong>📞 Phone:</strong><br />
+            <a
+              href="tel:+9779762278292"
+              style="color: #ff5a5f; text-decoration: none; font-weight: bold"
+              >+977 9762278292</a
+            >
+          </div>
+          <div style="margin-bottom: 15px">
+            <strong>✉️ Email:</strong><br />
+            <a
+              href="mailto:romanbudhathoki777@gmail.com"
+              style="color: #ff5a5f; text-decoration: none; font-weight: bold"
+              >romanbudhathoki777@gmail.com</a
+            >
+          </div>
+        </div>
+
+        <div
+          style="
+            flex: 1;
+            min-width: 300px;
+            background: #f4f4f4;
+            padding: 30px;
+            border-radius: 10px;
+          "
+        >
+          <h3>Send us a Message</h3>
+          <form id="contactForm">
+            <input
+              type="text"
+              class="contact-input"
+              placeholder="Your Name"
+              required
+            />
+            <input
+              type="email"
+              class="contact-input"
+              placeholder="Your Email"
+              required
+            />
+            <textarea
+              class="contact-input"
+              style="height: 100px"
+              placeholder="How can we help you plan your trip?"
+            ></textarea>
+            <button type="submit" class="btn" style="width: 100%">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div id="bookingModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div id="modalBody">
+          <h2>Book Your Adventure</h2>
+          <form id="travelForm">
+            <label>Full Name</label>
+            <input type="text" placeholder="John Doe" required />
+            <label>Destination</label>
+            <select id="modalDestination">
+              <option value="paris">Paris, France</option>
+              <option value="tokyo">Tokyo, Japan</option>
+              <option value="ny">New York, USA</option>
+              <option value="london">London, UK</option>
+              <option value="rome">Rome, Italy</option>
+              <option value="bali">Ubud, Bali</option>
+              <option value="swiss">Zermatt, Switzerland</option>
+              <option value="egypt">Cairo, Egypt</option>
+              <option value="greece">Santorini, Greece</option>
+              <option value="maldives">Male, Maldives</option>
+              <option value="rio">Rio, Brazil</option>
+              <option value="sydney">Sydney, Australia</option>
+            </select>
+            <label>Travel Date</label>
+            <input type="date" required />
+            <button type="submit" class="btn">Confirm Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      style="
+        background: #333;
+        color: white;
+        padding: 40px 10%;
+        text-align: center;
+      "
+    >
+      <h3>WanderLust Travel Co.</h3>
+      <p>Follow our adventures on Instagram | Facebook | Twitter</p>
+      <p style="font-size: 12px; margin-top: 20px; opacity: 0.6">
+        &copy; 2026 WanderLust. All rights reserved.
+      </p>
+    </footer>
+
+    <script>
+      // Search Logic
+      function filterDestinations() {
+        let input = document
+          .getElementById("destinationSearch")
+          .value.toLowerCase();
+        let cards = document.getElementsByClassName("card");
+        for (let i = 0; i < cards.length; i++) {
+          let title = cards[i]
+            .getElementsByTagName("h3")[0]
+            .innerText.toLowerCase();
+          cards[i].style.display = title.includes(input) ? "" : "none";
+        }
+      }
+
+      // Category Filter Logic
+      function filterCategory(category) {
+        const cards = document.getElementsByClassName("card");
+        const buttons = document.getElementsByClassName("filter-btn");
+        for (let btn of buttons) {
+          btn.classList.remove("active");
+          if (btn.innerText.toLowerCase() === category)
+            btn.classList.add("active");
+        }
+        for (let card of cards) {
+          const itemCategory = card.getAttribute("data-category");
+          if (category === "all" || itemCategory === category) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        }
+      }
+
+      // Modal Logic
+      const modal = document.getElementById("bookingModal");
+      const heroBtn = document.getElementById("heroBtn");
+      const closeBtn = document.querySelector(".close-btn");
+      const travelForm = document.getElementById("travelForm");
+      const modalBody = document.getElementById("modalBody");
+
+      heroBtn.onclick = (e) => {
+        e.preventDefault();
+        modal.style.display = "block";
+      };
+      closeBtn.onclick = () => {
+        modal.style.display = "none";
+      };
+      window.onclick = (event) => {
+        if (event.target == modal) modal.style.display = "none";
+      };
+
+      travelForm.onsubmit = function (e) {
+        e.preventDefault();
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="location.reload()">&times;</span>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 50px; color: #4BB543;">✔</div>
+                <h2>Inquiry Sent!</h2>
+                <p>We'll contact you within 24 hours.</p>
+                <button class="btn" onclick="location.reload()">Back to Site</button>
+            </div>`;
+      };
+
+      // Message Confirmation
+      document.getElementById("contactForm").onsubmit = function (e) {
+        e.preventDefault();
+        alert("Thank you! Roman has received your message.");
+        this.reset();
+      };
+    </script>
+  </body>
+</html>
